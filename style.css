@@ -223,3 +223,12 @@ body.fmap-on{overflow:hidden}
 .spotarea{margin:18px 2px 8px;font-size:21px;color:#3b1d12}
 .spot{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 6px #0000000f}
 .spotcr{margin:8px 0 0;font-size:12px;color:#9a8a7e}.spotcr a{color:#7a6a5e}
+
+/* spot delete / restore */
+.spotbtns{display:flex;gap:8px;margin-top:10px}.spotbtns .btn{flex:1;margin-top:0}
+.spotbtns .spotdel{flex:0 0 34%;background:#fbe4e6;color:#a30d24}
+.spotrestore{margin-top:14px}
+.sdelrow{display:flex;align-items:center;gap:8px;border-top:1px solid #f0e6da;padding:8px 0}.sdelrow span{flex:1}
+.sdelrow .btn{width:auto;margin-top:0;padding:8px 14px;font-size:15px}
+#spottoast{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;background:#2b2420;color:#fff;border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 16px #0005;font-size:15px}
+#spottoast span{flex:1}#spottoast button{border:0;border-radius:10px;background:#fff;color:#2b2420;font-weight:700;padding:8px 12px;font-size:15px}

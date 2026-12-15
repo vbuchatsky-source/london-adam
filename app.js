@@ -152,21 +152,50 @@ async function fxInit(){
 const PHOTO_SPOTS=()=>PLACES.map((p,i)=>({p,i})).filter(x=>x.p.k=="photo");
 const SPOT_AREAS=[["city","🏙️ הסיטי"],["westm","🕰️ ווסטמינסטר"],["south","🌊 הגדה הדרומית"],["west","🎨 ווסט אנד ומערב לונדון"],["north","🎸 צפון לונדון"],["east","🧱 מזרח לונדון וגריניץ׳"]];
 let SPOT_AREA=localStorage.getItem("lon-spot-area")||"all";
+// deleted spots (per phone), stored by spot id
+const spotDelLoad=()=>{try{const a=JSON.parse(localStorage.getItem("lon-spots-del")||"[]");return Array.isArray(a)?a.filter(x=>typeof x=="string"):[]}catch(e){return[]}};
+const spotDelSave=a=>{try{localStorage.setItem("lon-spots-del",JSON.stringify([...new Set(a)]))}catch(e){}};
+const spotIsDeleted=p=>!!p&&p.k=="photo"&&spotDelLoad().includes(p.sid);
+// remaining spots in display order (by area), with stable global running numbers
+function spotOrdered(){const S=PHOTO_SPOTS(),del=spotDelLoad(),out=[];
+  for(const [k] of SPOT_AREAS)for(const x of S)if(x.p.area==k&&!del.includes(x.p.sid))out.push({...x,num:out.length+1});
+  for(const x of S)if(!SPOT_AREAS.some(([k])=>k==x.p.area)&&!del.includes(x.p.sid))out.push({...x,num:out.length+1});
+  return out}
+function spotDeletedList(){const del=spotDelLoad();return PHOTO_SPOTS().filter(x=>del.includes(x.p.sid))}
 function spotCard(p,i,k){const ph=photosOf(i)[0];
-  return `<article class="spot"><img class="spotimg" src="${p.img}" loading="lazy" decoding="async" alt="${esc(p.n)}" data-i="${i}">
+  return `<article class="spot" data-sid="${esc(p.sid)}"><img class="spotimg" src="${p.img}" loading="lazy" decoding="async" alt="${esc(p.n)}" data-i="${i}">
 <div class="spotb"><h3><span class="num">${k}</span> ${p.n.replace("📸 ","")}</h3><p class="spote" dir="ltr">${esc(p.e)}</p><p class="spottip">💡 ${esc(p.tip)}</p>
-<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener">🧭 נווט</a>
+<div class="spotbtns"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener">🧭 נווט</a><button type="button" class="btn alt spotdel" data-sid="${esc(p.sid)}">🗑️ מחק</button></div>
 ${ph?`<p class="spotcr">📷 <a href="${ph[2]}" target="_blank" rel="noopener">${esc(ph[1])}</a></p>`:""}</div></article>`}
-function spotsView(){const S=PHOTO_SPOTS();
-  const chips=`<div class="rchips spotchips"><button data-a="all" class="${SPOT_AREA=="all"?"on":""}">הכול (${S.length})</button>`+SPOT_AREAS.map(([k,l])=>`<button data-a="${k}" class="${SPOT_AREA==k?"on":""}">${l} (${S.filter(x=>x.p.area==k).length})</button>`).join("")+"</div>";
-  let n=0,body="";
-  for(const [k,l] of SPOT_AREAS){if(SPOT_AREA!="all"&&SPOT_AREA!=k)continue;const L=S.filter(x=>x.p.area==k);if(!L.length)continue;
-    body+=`<h2 class="spotarea">${l}</h2>`+L.map(({p,i})=>spotCard(p,i,++n)).join("")}
-  return `<div class="box spotshead"><h2>📸 ספוטים לצילום בלונדון</h2><p class="sub">${S.length} נקודות צילום, מסודרות לפי אזור כדי לתכנן מסלול. בכל נקודה – תמונה שמראה איך הצילום מהמקום הזה יוצא, טיפ איפה לעמוד ומתי, וכפתור ניווט.</p>
-<p class="sub">כולל 5 הספוטים ממדריך הטיקטוק של thevisuallife. כל הספוטים מופיעים גם במפה של "איפה כולם" (בלשונית "לונדון") עם סימון 📸.</p></div>`+chips+body}
+function spotRestoreBox(){const D=spotDeletedList();if(!D.length)return"";
+  return `<details class="more spotrestore"${localStorage.getItem("lon-spots-restore-open")=="1"?" open":""}><summary>🔄 שחזר ספוטים שנמחקו (${D.length})</summary>
+${D.map(({p})=>`<div class="sdelrow"><span>📸 ${esc(p.n.replace("📸 ",""))}</span><button type="button" class="btn alt spotres" data-sid="${esc(p.sid)}">↩️ שחזר</button></div>`).join("")}
+<button type="button" class="btn" id="spotresall">🔄 שחזר את כל הספוטים שנמחקו</button></details>`}
+function spotsView(){const O=spotOrdered();
+  const chips=`<div class="rchips spotchips"><button data-a="all" class="${SPOT_AREA=="all"?"on":""}">הכול (${O.length})</button>`+SPOT_AREAS.map(([k,l])=>`<button data-a="${k}" class="${SPOT_AREA==k?"on":""}">${l} (${O.filter(x=>x.p.area==k).length})</button>`).join("")+"</div>";
+  let body="";
+  for(const [k,l] of SPOT_AREAS){if(SPOT_AREA!="all"&&SPOT_AREA!=k)continue;const L=O.filter(x=>x.p.area==k);if(!L.length)continue;
+    body+=`<h2 class="spotarea">${l}</h2>`+L.map(({p,i,num})=>spotCard(p,i,num)).join("")}
+  if(!O.length)body=`<div class="box"><p>כל הספוטים נמחקו. אפשר לשחזר אותם למטה.</p></div>`;
+  else if(SPOT_AREA!="all"&&!O.some(x=>x.p.area==SPOT_AREA))body=`<div class="box"><p>כל הספוטים באזור הזה נמחקו.</p></div>`;
+  return `<div class="box spotshead"><h2>📸 ספוטים לצילום בלונדון</h2><p class="sub">${O.length} נקודות צילום, מסודרות לפי אזור כדי לתכנן מסלול. בכל נקודה – תמונה שמראה איך הצילום מהמקום הזה יוצא, טיפ איפה לעמוד ומתי, וכפתור ניווט.</p>
+<p class="sub">אפשר למחוק ספוט שלא מעניין אתכם (🗑️ מחק) – המספור של שאר הספוטים מתעדכן אוטומטית, ואפשר לשחזר ספוטים שנמחקו. הבחירה נשמרת בטלפון הזה.</p>
+<p class="sub">כולל 5 הספוטים ממדריך הטיקטוק של thevisuallife. הספוטים שנשארו מופיעים גם במפה של "איפה כולם" (בלשונית "לונדון") עם סימון 📸.</p></div>`+chips+body+spotRestoreBox()}
+function spotsRerender(){const y=scrollY,d=document.querySelector(".spotrestore");if(d)localStorage.setItem("lon-spots-restore-open",d.open?"1":"0");$("#main").innerHTML=spotsView();spotsInit();scrollTo(0,y)}
+let SPOT_TOAST_T=null;
+function spotToast(msg,undoSid){let t=$("#spottoast");if(t)t.remove();clearTimeout(SPOT_TOAST_T);
+  t=document.createElement("div");t.id="spottoast";t.innerHTML=`<span>${esc(msg)}</span>`+(undoSid?`<button type="button" data-sid="${esc(undoSid)}">↩️ בטל</button>`:"");
+  document.body.appendChild(t);
+  const u=t.querySelector("button");if(u)u.onclick=()=>{spotDelSave(spotDelLoad().filter(x=>x!=undoSid));t.remove();if(location.hash=="#spots")spotsRerender()};
+  SPOT_TOAST_T=setTimeout(()=>{const x=$("#spottoast");if(x)x.remove()},6000)}
 function spotsInit(){
   document.querySelectorAll(".spotchips button").forEach(b=>b.onclick=()=>{SPOT_AREA=b.dataset.a;localStorage.setItem("lon-spot-area",SPOT_AREA);$("#main").innerHTML=spotsView();spotsInit();scrollTo(0,0)});
-  document.querySelectorAll(".spotimg").forEach(im=>{im.onclick=()=>openLB(+im.dataset.i,0);im.onerror=()=>{im.style.display="none"}})}
+  document.querySelectorAll(".spotimg").forEach(im=>{im.onclick=()=>openLB(+im.dataset.i,0);im.onerror=()=>{im.style.display="none"}});
+  document.querySelectorAll(".spotdel").forEach(b=>b.onclick=()=>{const sid=b.dataset.sid,p=PLACES.find(x=>x.sid==sid);if(!p)return;
+    spotDelSave([...spotDelLoad(),sid]);spotsRerender();spotToast("נמחק: "+p.n.replace("📸 ",""),sid)});
+  document.querySelectorAll(".spotres").forEach(b=>b.onclick=()=>{const sid=b.dataset.sid;spotDelSave(spotDelLoad().filter(x=>x!=sid));localStorage.setItem("lon-spots-restore-open","1");spotsRerender()});
+  const all=$("#spotresall");if(all)all.onclick=()=>{spotDelSave([]);localStorage.setItem("lon-spots-restore-open","0");spotsRerender();spotToast("כל הספוטים שוחזרו")};
+  const d=document.querySelector(".spotrestore");if(d)d.ontoggle=()=>localStorage.setItem("lon-spots-restore-open",d.open?"1":"0")}
 function famCard(){return `<div class="box famcard"><h2>👨‍👩‍👦‍👦 איפה כולם · מפה ושיתוף מיקום</h2><p class="sub">מפת לונדון עם כל המקומות וספוטי הצילום 📸, ומיקום המשפחה בזמן אמת.</p><button type="button" class="btn" onclick="go('fam')">🗺️ פתיחת המפה ו"איפה כולם"</button></div>`}
 // ---------- router ----------
 const ALIAS={},TABK=["info","trip","spots","fam","fly","routes","ins","pack"];

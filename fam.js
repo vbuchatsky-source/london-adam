@@ -235,7 +235,7 @@ function famVisitPlaces(){
   const seen=new Set(),out=[];
   const add=(p,i)=>{if(!p||!isFinite(p.lat)||!isFinite(p.lng)||seen.has(i))return;seen.add(i);out.push({p,i})};
   if(typeof ROUTES!=="undefined")for(const r of ROUTES)for(const s of r.stops||[])add(PLACES[s.i],s.i);
-  if(typeof PLACES!=="undefined")PLACES.forEach((p,i)=>{if(p.want||p.w)add(p,i)});
+  if(typeof PLACES!=="undefined")PLACES.forEach((p,i)=>{if((p.want||p.w)&&!(typeof spotIsDeleted=="function"&&spotIsDeleted(p)))add(p,i)});
   return out;
 }
 function famPlacePopup(p,i){
@@ -513,7 +513,7 @@ function fsearchItems(){
   const add=o=>{if(!o||!isFinite(o.la)||!isFinite(o.lo)||seen.has(o.id))return;seen.add(o.id);out.push(o)};
   add({id:"hotel",n:"הדירה · Bloomsbury Apartment",e:APT.e,q:APT.q,aka:"דירה apartment guilford bloomsbury russell square בלומסברי",la:APT.lat,lo:APT.lng,ico:"🏠",kind:"hotel"});
   add({id:"camp",n:SKATE.n,e:SKATE.e,q:SKATE.q,aka:"adrenaline alley corby skatepark סקייטפארק אדרנלין קורבי",la:SKATE.lat,lo:SKATE.lng,ico:"🛹",kind:"camp"});
-  if(typeof PLACES!=="undefined")PLACES.forEach((p,i)=>{if(!p||!isFinite(p.lat))return;add({id:"p"+i,i,n:p.n,e:p.e,q:p.q,d:p.d,la:p.lat,lo:p.lng,ico:placeIco(p,i),kind:"place"})});
+  if(typeof PLACES!=="undefined")PLACES.forEach((p,i)=>{if(!p||!isFinite(p.lat))return;if(typeof spotIsDeleted=="function"&&spotIsDeleted(p))return;add({id:"p"+i,i,n:p.n,e:p.e,q:p.q,d:p.d,la:p.lat,lo:p.lng,ico:placeIco(p,i),kind:"place"})});
   savLoad().forEach(s=>{add({id:"sav:"+s.id,n:s.n||"מקום שמור",e:s.lm?s.lm.n:"",la:s.la,lo:s.lo,ico:"⭐",kind:"saved",sav:s})});
   return out;
 }
