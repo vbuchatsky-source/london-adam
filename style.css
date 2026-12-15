@@ -217,3 +217,9 @@ body.fmap-on{overflow:hidden}
 .pmk.photospot{border-color:#f5b400}
 .pmbadge{position:absolute;right:-6px;top:-6px;font-size:13px;line-height:16px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #0005;padding:1px}
 .pmid{position:relative}
+
+/* spots tab */
+.spotshead h2{margin-bottom:6px}.spotchips{flex-wrap:wrap;margin-bottom:6px}
+.spotarea{margin:18px 2px 8px;font-size:21px;color:#3b1d12}
+.spot{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 6px #0000000f}
+.spotcr{margin:8px 0 0;font-size:12px;color:#9a8a7e}.spotcr a{color:#7a6a5e}

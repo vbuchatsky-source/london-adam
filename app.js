@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),T="<span class='todo'>למלא</span>";
-const TABS=[["info","🇬🇧","לונדון"],["trip","🧳","טיול"],["fam","👨‍👩‍👦‍👦","איפה כולם"],["fly","✈️","טיסות"],["routes","🗺️","מסלול"]];
+const TABS=[["info","🇬🇧","לונדון"],["trip","🧳","טיול"],["spots","📸","ספוטים"],["fly","✈️","טיסות"],["routes","🗺️","מסלול"]];
 const tel=(n,l)=>`<a class="btn" href="tel:${n.replace(/[^+\d*]/g,'')}">📞 ${l||n}</a>`;
 const pr=g=>"£"+g+" ≈ "+Math.round(g*GBP_ILS).toLocaleString("en-US")+" ₪";
 const TRIP_START=new Date("2027-05-22T21:45:00+03:00");
@@ -37,7 +37,7 @@ skateSec:()=>`<div class="box"><h2>🛹 Adrenaline Alley · קורבי</h2><p>ה
 <p class="sub">ביום שלישי 25.05 אפשר BaySixty6 בלונדון (מקורה מתחת לגשר, ליד Ladbroke Grove): <a href="https://www.baysixty6.com/" target="_blank" rel="noopener">baysixty6.com</a>. סקייטפארק מקורה נוסף: <a href="https://thexc.co.uk/skate/" target="_blank" rel="noopener">The XC</a> בהמל המפסטד – אין שם השכרת ציוד.</p></div>`,
 ins:()=>`<div class="box"><h2>🛡️ ביטוח נסיעות</h2><p>⏳ <b>לא לשכוח להסדיר לפני הטיסה</b>: ביטוח נסיעות ל־22–26.05.2027 לכל ה-5, עם <b>הרחבה לספורט אתגרי</b> (סקייטפארק / קורקינט) לאדם ולטום.</p><p>🌐 כדאי לקבל את האישור גם באנגלית (PDF).</p><p class="sub">פרטי הפוליסה ומספרי החירום של חברת הביטוח יתווספו לכאן דרך הבוט אחרי הרכישה.</p></div>`,
 routes:()=>routesView(),
-fam:()=>famView(),
+fam:()=>famView(),spots:()=>spotsView(),
 info:()=>`<div class="box"><h2>🚨 חירום בבריטניה</h2><p>🚓🚑🚒 <b>999</b> – משטרה, אמבולנס, כיבוי אש<br>🏥 <b>111</b> – NHS, רפואה לא דחופה<br>👮 <b>101</b> – משטרה, לא דחוף</p>${tel("999","999 – חירום")}${tel("111","111 – NHS")}${tel("101","101 – משטרה לא דחופה")}</div>
 <div class="box"><h2>🌤️ מזג אוויר – לונדון</h2><div id="wx">טוען…</div><p class="sub">במאי בדרך כלל כ-13–19°C עם סיכוי לגשם קל – לבוש בשכבות ומעיל גשם קל.</p></div>
 <div class="box"><h2>🇮🇱 שגרירות ישראל בלונדון</h2><p>2 Palace Green, Kensington, London W8 4QB</p>${tel("+442079579500","📞 +44 20 7957 9500")}<a class="btn alt" href="https://www.google.com/maps/dir/?api=1&destination=2+Palace+Green,+London+W8+4QB,+UK" target="_blank" rel="noopener">🧭 ניווט לשגרירות</a><a class="btn alt" href="https://embassies.gov.il/london" target="_blank" rel="noopener">אתר השגרירות</a></div>
@@ -148,25 +148,37 @@ async function fxInit(){
   }catch(e){}
 }
 
-// ---------- photo spots (from the TikTok photo guide) ----------
+// ---------- photo spots ----------
 const PHOTO_SPOTS=()=>PLACES.map((p,i)=>({p,i})).filter(x=>x.p.k=="photo");
-function photoSpotsSec(){const S=PHOTO_SPOTS();if(!S.length)return"";
-  return `<div class="box spots"><h2>📸 ספוטים לצילום בלונדון</h2><p class="sub">${S.length} נקודות צילום מתוך מדריך הצילום בטיקטוק של thevisuallife. בכל נקודה – תמונה שמראה איך הצילום מהמקום הזה יוצא.</p>`+
-  S.map(({p,i},k)=>`<article class="spot"><img class="spotimg" src="${p.img}" loading="lazy" decoding="async" alt="${esc(p.n)}" data-i="${i}">
-<div class="spotb"><h3><span class="num">${k+1}</span> ${p.n.replace("📸 ","")}</h3><p class="spote" dir="ltr">${esc(p.e)}</p><p class="spottip">💡 ${esc(p.tip)}</p>
-<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener">🧭 נווט</a></div></article>`).join("")+
-  `<p class="sub">הנקודות מופיעות גם במפה ובלשונית "איפה כולם" עם סימון 📸. התמונות: thevisuallife (טיקטוק).</p></div>`}
-function photoSpotsInit(){document.querySelectorAll(".spotimg").forEach(im=>{im.onclick=()=>openLB(+im.dataset.i,0);im.onerror=()=>{im.style.display="none"}})}
+const SPOT_AREAS=[["city","🏙️ הסיטי"],["westm","🕰️ ווסטמינסטר"],["south","🌊 הגדה הדרומית"],["west","🎨 ווסט אנד ומערב לונדון"],["north","🎸 צפון לונדון"],["east","🧱 מזרח לונדון וגריניץ׳"]];
+let SPOT_AREA=localStorage.getItem("lon-spot-area")||"all";
+function spotCard(p,i,k){const ph=photosOf(i)[0];
+  return `<article class="spot"><img class="spotimg" src="${p.img}" loading="lazy" decoding="async" alt="${esc(p.n)}" data-i="${i}">
+<div class="spotb"><h3><span class="num">${k}</span> ${p.n.replace("📸 ","")}</h3><p class="spote" dir="ltr">${esc(p.e)}</p><p class="spottip">💡 ${esc(p.tip)}</p>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener">🧭 נווט</a>
+${ph?`<p class="spotcr">📷 <a href="${ph[2]}" target="_blank" rel="noopener">${esc(ph[1])}</a></p>`:""}</div></article>`}
+function spotsView(){const S=PHOTO_SPOTS();
+  const chips=`<div class="rchips spotchips"><button data-a="all" class="${SPOT_AREA=="all"?"on":""}">הכול (${S.length})</button>`+SPOT_AREAS.map(([k,l])=>`<button data-a="${k}" class="${SPOT_AREA==k?"on":""}">${l} (${S.filter(x=>x.p.area==k).length})</button>`).join("")+"</div>";
+  let n=0,body="";
+  for(const [k,l] of SPOT_AREAS){if(SPOT_AREA!="all"&&SPOT_AREA!=k)continue;const L=S.filter(x=>x.p.area==k);if(!L.length)continue;
+    body+=`<h2 class="spotarea">${l}</h2>`+L.map(({p,i})=>spotCard(p,i,++n)).join("")}
+  return `<div class="box spotshead"><h2>📸 ספוטים לצילום בלונדון</h2><p class="sub">${S.length} נקודות צילום, מסודרות לפי אזור כדי לתכנן מסלול. בכל נקודה – תמונה שמראה איך הצילום מהמקום הזה יוצא, טיפ איפה לעמוד ומתי, וכפתור ניווט.</p>
+<p class="sub">כולל 5 הספוטים ממדריך הטיקטוק של thevisuallife. כל הספוטים מופיעים גם במפה של "איפה כולם" (בלשונית "לונדון") עם סימון 📸.</p></div>`+chips+body}
+function spotsInit(){
+  document.querySelectorAll(".spotchips button").forEach(b=>b.onclick=()=>{SPOT_AREA=b.dataset.a;localStorage.setItem("lon-spot-area",SPOT_AREA);$("#main").innerHTML=spotsView();spotsInit();scrollTo(0,0)});
+  document.querySelectorAll(".spotimg").forEach(im=>{im.onclick=()=>openLB(+im.dataset.i,0);im.onerror=()=>{im.style.display="none"}})}
+function famCard(){return `<div class="box famcard"><h2>👨‍👩‍👦‍👦 איפה כולם · מפה ושיתוף מיקום</h2><p class="sub">מפת לונדון עם כל המקומות וספוטי הצילום 📸, ומיקום המשפחה בזמן אמת.</p><button type="button" class="btn" onclick="go('fam')">🗺️ פתיחת המפה ו"איפה כולם"</button></div>`}
 // ---------- router ----------
-const ALIAS={},TABK=["info","trip","fam","fly","routes","ins","pack"];
-function go(t){t=ALIAS[t]||t;if(!TABK.includes(t))t="info";if(typeof fsearchClose==="function")fsearchClose(true);if(typeof famToggleFull==="function")famToggleFull(false);document.body.classList.remove("fmap-on");location.hash=t;$("#main").innerHTML=V[t]();$("#tabs").innerHTML=TABS.map(([k,i,l])=>`<button class="${k==t?'on':''}" data-t="${k}">${i}<br>${l}</button>`).join("");$("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.t));scrollTo(0,0);
-if(t=="info"){wx();fxInit();photoSpotsInit()}
+const ALIAS={},TABK=["info","trip","spots","fam","fly","routes","ins","pack"];
+function go(t){t=ALIAS[t]||t;if(!TABK.includes(t))t="info";if(typeof fsearchClose==="function")fsearchClose(true);if(typeof famToggleFull==="function")famToggleFull(false);document.body.classList.remove("fmap-on");location.hash=t;$("#main").innerHTML=V[t]();$("#tabs").innerHTML=TABS.map(([k,i,l])=>`<button class="${k==t||(t=="fam"&&k=="info")?'on':''}" data-t="${k}">${i}<br>${l}</button>`).join("");$("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.t));scrollTo(0,0);
+if(t=="info"){wx();fxInit()}
+if(t=="spots")spotsInit()
 if(t=="trip"){const ms=TRIP_START-new Date(),n=Math.ceil(ms/864e5);$("#cd").textContent=ms>0?`⏳ עוד ${n} ימים לטיסה`:""}
 if(t=="fly"){vault();bpInit()}
 if(t=="routes")routesInit()
 if(t=="fam")famInit()
 if(t=="pack")packInit()}
-const _info=V.info;V.info=()=>V.aptBox()+fxView()+_info()+V.skateSec()+photoSpotsSec()+`<div class="box"><h2>🛡️ ביטוח נסיעות</h2><button class="btn alt" onclick="go('ins')">מה צריך להסדיר</button></div>`;
+const _info=V.info;V.info=()=>V.aptBox()+fxView()+_info()+V.skateSec()+famCard()+`<div class="box"><h2>🛡️ ביטוח נסיעות</h2><button class="btn alt" onclick="go('ins')">מה צריך להסדיר</button></div>`;
 V.pack=packView;
 const JOINED=famJoinFromHash();
 go(JOINED?"fam":location.hash.slice(1)||"info");
