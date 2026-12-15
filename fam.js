@@ -275,7 +275,7 @@ function famPlaceMarkers(){
   for(const{p,i}of famVisitPlaces()){
     const ph=typeof photosOf=="function"?photosOf(i):[];
     const src=ph[0]&&ph[0][0],ico=p.ico||(p.k=="r"?"🍽️":p.k=="s"?"👟":"📍");
-    const html=src?`<div class="pmk"><img src="${src}" alt=""></div>`:`<div class="pmk fb">${ico}</div>`;
+    const html=(src?`<div class="pmk${p.k=="photo"?" photospot":""}"><img src="${src}" alt=""></div>`:`<div class="pmk fb">${ico}</div>`)+(p.k=="photo"?`<span class="pmbadge">📸</span>`:"");
     const mk=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"pmid",html,iconSize:[32,32],iconAnchor:[16,16]}),zIndexOffset:-100,riseOnHover:true}).addTo(fs.map);
     mk.bindTooltip(p.n,{permanent:true,direction:"bottom",offset:[0,6],className:"plab-tip",opacity:1});
     mk.bindPopup(famPlacePopup(p,i),{className:"fam-pop",closeButton:true,autoPan:true,maxWidth:240,minWidth:220,autoPanPadding:[16,56]});

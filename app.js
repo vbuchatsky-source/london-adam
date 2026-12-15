@@ -148,16 +148,25 @@ async function fxInit(){
   }catch(e){}
 }
 
+// ---------- photo spots (from the TikTok photo guide) ----------
+const PHOTO_SPOTS=()=>PLACES.map((p,i)=>({p,i})).filter(x=>x.p.k=="photo");
+function photoSpotsSec(){const S=PHOTO_SPOTS();if(!S.length)return"";
+  return `<div class="box spots"><h2>📸 ספוטים לצילום בלונדון</h2><p class="sub">${S.length} נקודות צילום מתוך מדריך הצילום בטיקטוק של thevisuallife. בכל נקודה – תמונה שמראה איך הצילום מהמקום הזה יוצא.</p>`+
+  S.map(({p,i},k)=>`<article class="spot"><img class="spotimg" src="${p.img}" loading="lazy" decoding="async" alt="${esc(p.n)}" data-i="${i}">
+<div class="spotb"><h3><span class="num">${k+1}</span> ${p.n.replace("📸 ","")}</h3><p class="spote" dir="ltr">${esc(p.e)}</p><p class="spottip">💡 ${esc(p.tip)}</p>
+<a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking" target="_blank" rel="noopener">🧭 נווט</a></div></article>`).join("")+
+  `<p class="sub">הנקודות מופיעות גם במפה ובלשונית "איפה כולם" עם סימון 📸. התמונות: thevisuallife (טיקטוק).</p></div>`}
+function photoSpotsInit(){document.querySelectorAll(".spotimg").forEach(im=>{im.onclick=()=>openLB(+im.dataset.i,0);im.onerror=()=>{im.style.display="none"}})}
 // ---------- router ----------
 const ALIAS={},TABK=["info","trip","fam","fly","routes","ins","pack"];
 function go(t){t=ALIAS[t]||t;if(!TABK.includes(t))t="info";if(typeof fsearchClose==="function")fsearchClose(true);if(typeof famToggleFull==="function")famToggleFull(false);document.body.classList.remove("fmap-on");location.hash=t;$("#main").innerHTML=V[t]();$("#tabs").innerHTML=TABS.map(([k,i,l])=>`<button class="${k==t?'on':''}" data-t="${k}">${i}<br>${l}</button>`).join("");$("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(b.dataset.t));scrollTo(0,0);
-if(t=="info"){wx();fxInit()}
+if(t=="info"){wx();fxInit();photoSpotsInit()}
 if(t=="trip"){const ms=TRIP_START-new Date(),n=Math.ceil(ms/864e5);$("#cd").textContent=ms>0?`⏳ עוד ${n} ימים לטיסה`:""}
 if(t=="fly"){vault();bpInit()}
 if(t=="routes")routesInit()
 if(t=="fam")famInit()
 if(t=="pack")packInit()}
-const _info=V.info;V.info=()=>V.aptBox()+fxView()+_info()+V.skateSec()+`<div class="box"><h2>🛡️ ביטוח נסיעות</h2><button class="btn alt" onclick="go('ins')">מה צריך להסדיר</button></div>`;
+const _info=V.info;V.info=()=>V.aptBox()+fxView()+_info()+V.skateSec()+photoSpotsSec()+`<div class="box"><h2>🛡️ ביטוח נסיעות</h2><button class="btn alt" onclick="go('ins')">מה צריך להסדיר</button></div>`;
 V.pack=packView;
 const JOINED=famJoinFromHash();
 go(JOINED?"fam":location.hash.slice(1)||"info");

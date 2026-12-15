@@ -207,3 +207,13 @@ body.fmap-on{overflow:hidden}
 .fsempty{margin:24px 16px;text-align:center;color:#7a6a5e}
 
 .btn.big{font-size:24px;padding:20px 14px;background:#c8102e;box-shadow:0 4px 14px #c8102e55}.todo{color:#c8102e;font-weight:700}.ok{background:#e8f6ea;border-radius:14px;padding:12px 16px;margin-bottom:14px}
+
+/* photo spots */
+.spots .spot{background:#fbf7f2;border-radius:16px;overflow:hidden;margin-top:14px;box-shadow:0 1px 6px #0000000f}
+.spotimg{display:block;width:100%;height:auto;object-fit:contain;cursor:zoom-in;background:#eee4d8}
+.spotb{padding:10px 12px 12px}.spotb h3{display:flex;align-items:center;gap:8px;margin:0;font-size:18px;color:#2b2420}
+.spote{margin:3px 0 0;font-size:14px;color:#7a6a5e;text-align:right}
+.spottip{margin:6px 0 0;font-size:15px;line-height:1.45;color:#4a3c32}
+.pmk.photospot{border-color:#f5b400}
+.pmbadge{position:absolute;right:-6px;top:-6px;font-size:13px;line-height:16px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #0005;padding:1px}
+.pmid{position:relative}
