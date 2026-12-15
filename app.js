@@ -9,18 +9,21 @@ const V={
 trip:()=>`<div class="box"><h2>הטיול</h2><p>✈️ <b>22.05.2027</b> → 🏠 <b>26.05.2027</b> (5 ימים)</p><p>🎉 בר מצווה של אדם · לונדון</p><p>👨‍👩‍👦‍👦 ויטאלי, יעל, ליובוב (סבתא), אדם (13), טום (11)</p><p id="cd"></p></div>
 <div class="box"><h2>✅ משימות לפני הטיסה ורשימת ציוד</h2><button class="btn" onclick="go('pack')">לרשימה</button></div>
 ${V.aptBox()}
-${day("שבת 22.05 · יוצאים לבריטניה",`🛫 המראה מנתב״ג <b>21:45</b> (טיסה W9 5622) → 🛬 נחיתה בגטוויק <b>01:05</b> בלילה, כבר ביום ראשון.<br>🚆 לדירה בבלומסברי: Thameslink ישירה מ־Gatwick ל־St Pancras International (~45 דק׳, בדקו שיש שירות בשעה הזאת) או מונית/הסעה ל־5 נוסעים מוזמנת מראש.`,"arr")}
+${day("שבת 22.05 · יוצאים לבריטניה",`🛫 המראה מנתב״ג <b>21:45</b> (טיסה W9 5622) → 🛬 נחיתה בגטוויק <b>01:05</b> בלילה, כבר ביום ראשון.<br>🚆 לדירה בקלרקנוול (Farringdon): Thameslink ישירה מ־Gatwick ל־St Pancras International (~45 דק׳, בדקו שיש שירות בשעה הזאת) או מונית/הסעה ל־5 נוסעים מוזמנת מראש.`,"arr")}
 ${day("ראשון 23.05 · Adrenaline Alley (קורבי)",`🛌 בוקר רגוע אחרי הטיסה.<br>🛹 אחר הצהריים: <b>Adrenaline Alley</b> – הסקייטפארק המקורה הגדול באירופה. <b>פתוח רק חמישי–ראשון</b> בתקופת לימודים. סשן ערב 16:00–20:30: ${pr(21.95)} לילד · השכרת קורקינט + קסדה + מגנים (£9+£5+£4) ${pr(18)} · צופה ${pr(2.95)}.<br>🚆 רכבת ישירה מ־St Pancras לקורבי (~1 שע׳ 10 דק׳). כדאי להזמין סשן והשכרת ציוד מראש.`,"sun")}
 ${day("שני 24.05 · הארי פוטר",`⚡ <b>Warner Bros. Studio Tour</b> – רכבת מ־Euston ל־Watford Junction (~20 דק׳) ושם שאטל חינם. כרטיס משפחתי (2+2 + מבוגר נוסף) ≈ 1,090 ₪ – חובה להזמין מראש לשעה מסוימת.<br>🎭 אחה״צ/ערב: קובנט גארדן, לסטר סקוור (חנות לגו ו־M&M's), סוהו ורחוב אוקספורד.`,"mon")}
-${day("שלישי 25.05 · לונדון הקלאסית",`🏛️ המוזיאון הבריטי (כ-10 דק׳ הליכה מהדירה, כניסה חינם!) · 🕰️ ביג בן ווסטמינסטר · 🎡 London Eye · 👑 ארמון בקינגהאם · 🌇 תצפית Sky Garden (חינם בהזמנה מראש) / 🌉 טאואר ברידג׳ / 🍴 Borough Market.<br>🛴 גיבוי סקייטפארק בתוך לונדון: <b>BaySixty6</b> (מקורה מתחת לגשר Westway, ליד Ladbroke Grove).`,"tue")}
-${day("רביעי 26.05 · חוזרים הביתה",`🥐 ארוחת בוקר בבלומסברי, צ׳ק־אאוט ויציאה מוקדמת.<br>🚆 מ־St Pancras ל־Luton Airport Parkway (Thameslink) ואז שאטל DART לטרמינל (~45 דק׳ בסך הכול).<br>🛫 טיסה W9 5303 ב-<b>14:25</b> מלוטון (LTN) → נחיתה בנתב״ג 21:35.`,"wed")}
+${day("שלישי 25.05 · לונדון הקלאסית",`🏛️ המוזיאון הבריטי (כ-20 דק׳ הליכה מהדירה, כניסה חינם!) · 🕰️ ביג בן ווסטמינסטר · 🎡 London Eye · 👑 ארמון בקינגהאם · 🌇 תצפית Sky Garden (חינם בהזמנה מראש) / 🌉 טאואר ברידג׳ / 🍴 Borough Market.<br>🛴 גיבוי סקייטפארק בתוך לונדון: <b>BaySixty6</b> (מקורה מתחת לגשר Westway, ליד Ladbroke Grove).`,"tue")}
+${day("רביעי 26.05 · חוזרים הביתה",`🥐 ארוחת בוקר בדירה, צ׳ק־אאוט עד 10:00 ויציאה.<br>🚆 מ־St Pancras ל־Luton Airport Parkway (Thameslink) ואז שאטל DART לטרמינל (~45 דק׳ בסך הכול).<br>🛫 טיסה W9 5303 ב-<b>14:25</b> מלוטון (LTN) → נחיתה בנתב״ג 21:35.`,"wed")}
 <div class="box"><h2>💷 כרטיסים ועלויות (הערכה)</h2><p>שער לחישוב: £1 ≈ 4.30 ₪ (מחשבון בלשונית "לונדון").</p>
 <p>🛂 UK ETA: ${pr(20)} לאדם · ${pr(100)} לכל ה-5. <a href="https://www.gov.uk/eta/apply" target="_blank" rel="noopener">gov.uk/eta/apply</a></p>
 <p>🛹 Adrenaline Alley (ילד): סשן ${pr(21.95)} + השכרה ${pr(18)} + צופה ${pr(2.95)}. <a href="https://www.adrenalinealley.co.uk/sessions-times-and-prices/" target="_blank" rel="noopener">מחירים והזמנה</a></p>
 <p>⚡ Warner Bros. Studio Tour: כרטיס משפחתי ≈ 1,090 ₪. <a href="https://www.wbstudiotour.co.uk/" target="_blank" rel="noopener">הזמנה באתר</a></p>
+<p>🏠 הדירה Mulberry Flat 4: ₪6,187 ל-4 לילות · הסבתא 1/3 · המשפחה 2/3 ≈ ₪4,125</p>
 <p>🏛️ המוזיאון הבריטי: חינם · 🌇 Sky Garden: חינם בהזמנה מראש</p>
 <p class="sub">המחירים הם הערכה לפי האתרים הרשמיים – בדקו מחיר סופי לתאריך לפני ההזמנה.</p></div>`,
-aptBox:()=>`<div class="box hotel"><h2>🏠 הדירה · Bloomsbury Apartment</h2><p>70 Guilford St, London WC1N 1DF<br>📍 מרכז לונדון, ליד תחנת Russell Square · כ-15 דק׳ הליכה מ־King's Cross / St Pancras ומ־Euston</p>
+aptBox:()=>`<div class="box hotel"><h2>🏠 הדירה · Mulberry Flat 4 by City Living London</h2><p>21 Bowling Green Lane, London EC1R 0BD<br>📍 קלרקנוול / Farringdon · כ-5 דק׳ הליכה מתחנת Farringdon · כ-15 דק׳ הליכה מ־Angel<br>🛏️ 2 חדרי שינה · 2 חדרי רחצה · קומה 2 · 71 מ״ר</p>
+<p>🔑 צ׳ק־אין: שבת 22.05.2027 מ־15:00, כניסה עצמית עם קודים דיגיטליים (ההוראות והקודים נשלחים במייל כ-3 ימים לפני, ~19.05)<br>🧳 צ׳ק־אאוט: רביעי 26.05.2027 עד 10:00<br>💳 הוזמן דרך Booking.com · ביטול חינם עד 8.05.2027<br>💷 ₪6,187 ל-4 לילות (הסבתא משלמת 1/3, המשפחה 2/3 ≈ ₪4,125)</p>
+<p class="sub">⚠️ מגיעים בסביבות 03:00 בלילה שבין 22 ל-23.05 – צריך לעדכן את המארח על שעת ההגעה. המארח לא זמין אחרי 22:00, אז שומרים את הקודים לפני הטיסה. אין וילונות האפלה – כדאי אטמי אוזניים ומסכות עיניים.</p>
 <a class="btn big" href="${APT_NAV}" target="_blank" rel="noopener">🧭 נווט לדירה</a><a class="btn alt" href="https://waze.com/ul?ll=${APT.lat},${APT.lng}&navigate=yes" target="_blank" rel="noopener">Waze</a></div>`,
 fly:()=>V.flySec()+V.ppSec(),
 flySec:()=>`<div class="box bpbox" id="bpwrap" hidden></div>

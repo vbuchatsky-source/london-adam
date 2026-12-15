@@ -2,7 +2,10 @@ const PACK_KEY="london-pack";
 const PACK_DEF=[
   {id:"home",title:"📋 משימות לפני הטיסה",items:[
     {id:"pre-eta",t:"UK ETA לכל 5 הנוסעים (£20 ≈ 86 ₪ לאדם) – gov.uk/eta/apply"},
-    {id:"pre-apt",t:"לעדכן את הזמנת הדירה ל-5 אורחים + Pre-check-in"},
+    {id:"pre-guilford-cancel",t:"לבטל את הזמנת הדירה הקודמת ב-Guilford St לפני 8.05.2027 (אם עוד לא בוטלה)"},
+    {id:"pre-apt-confirm",t:"לאשר את פרטי ההזמנה של Mulberry Flat 4 דרך הקישור במייל של המארח – אחרי 8.05.2027 ועד ~15.05.2027"},
+    {id:"pre-apt-arrival",t:"לעדכן את המארח על שעת ההגעה – בסביבות 03:00 בלילה שבין 22 ל-23.05"},
+    {id:"pre-apt-codes",t:"לחכות לקודים ולהוראות הכניסה לדירה במייל (~19.05, 3 ימים לפני) ולשמור אותם לפני הטיסה – המארח לא זמין אחרי 22:00"},
     {id:"pre-hp",t:"להזמין כרטיסים להארי פוטר (Warner Bros. Studio Tour) מוקדם – שני 24.5"},
     {id:"pre-aa",t:"להזמין סשן + השכרת ציוד ב-Adrenaline Alley – ראשון 23.5"},
     {id:"pre-ins",t:"ביטוח נסיעות עם הרחבת ספורט אתגרי"},
@@ -15,7 +18,7 @@ const PACK_DEF=[
     {id:"docs-pp",t:"דרכונים ×5 (בתוקף)"},
     {id:"docs-eta",t:"אישורי ETA (צילום מסך / PDF)"},
     {id:"docs-fly",t:"כרטיסי טיסה W9 5622 / W9 5303"},
-    {id:"docs-apt",t:"פרטי הדירה Bloomsbury (70 Guilford St)"},
+    {id:"docs-apt",t:"פרטי הדירה Mulberry Flat 4 (21 Bowling Green Lane) + קודי הכניסה"},
     {id:"docs-hp",t:"כרטיסי הארי פוטר ואישור סשן Adrenaline Alley"},
     {id:"docs-ins",t:"אישור ביטוח באנגלית (PDF)"},
     {id:"docs-card",t:"כרטיס אשראי Contactless + מעט מזומן"}
@@ -44,6 +47,7 @@ const PACK_DEF=[
     {id:"hl-med",t:"תרופות קבועות"},
     {id:"hl-pain",t:"משכך כאבים"},
     {id:"hl-plaster",t:"פלסטרים"},
+    {id:"hl-earplugs",t:"אטמי אוזניים ומסכות עיניים (אין וילונות האפלה בדירה)"},
     {id:"hl-brush",t:"מברשות שיניים ומשחה (בנוזלים עד 100 מ״ל)"}
   ]}
 ];
